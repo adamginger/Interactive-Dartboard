@@ -1,0 +1,343 @@
+/* Modern sports bar theme */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    cursor: none;
+}
+
+#board-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+}
+
+/* Dartboard overlay styling */
+#dartboard-overlay {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #2c5f2d 10%, #1a3d1b 30%, #0d1f0e 60%);
+    border: 8px solid #ffd700;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+}
+
+.dart-zone {
+    position: absolute;
+    cursor: crosshair;
+    transition: all 0.3s ease;
+}
+
+.dart-zone:hover {
+    background: rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+/* Bull and 25 ring */
+.dart-zone[data-zone="bull"] {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ff0000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.dart-zone[data-zone="25"] {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #00ff00;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+/* Score area styling */
+#score-area {
+    flex: 1;
+    padding: 30px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    border-left: 3px solid #ffd700;
+    position: relative;
+}
+
+#game-info {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 20px;
+}
+
+#game-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 3em;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+#game-mode {
+    font-size: 1.5em;
+    color: #ccc;
+    font-weight: 500;
+}
+
+#current-players {
+    margin-bottom: 40px;
+}
+
+.player-score {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+    border: 2px solid #333;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.player-score.active {
+    border-color: #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.player-name {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: #fff;
+}
+
+.score {
+    font-family: 'Orbitron', monospace;
+    font-size: 3em;
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.throws-left {
+    font-size: 1.2em;
+    color: #ccc;
+}
+
+#recent-throws {
+    margin-bottom: 40px;
+}
+
+#recent-throws h3 {
+    color: #ffd700;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.throw-history {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.throw-item {
+    background: #222;
+    border-left: 3px solid #ffd700;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    animation: slideInRight 0.5s ease;
+}
+
+#leaderboard h3 {
+    color: #ffd700;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+}
+
+/* Idle display */
+#idle-display {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#idle-display.hidden {
+    display: none;
+}
+
+.slide {
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease;
+    position: absolute;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 4em;
+    color: #ffd700;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+    margin-bottom: 30px;
+}
+
+.slide p, .slide ul {
+    font-size: 2em;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.slide ul {
+    list-style: none;
+    text-align: left;
+}
+
+.slide li:before {
+    content: "🎯 ";
+    margin-right: 10px;
+}
+
+/* Animation overlays */
+#dart-animation, #score-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.dart-hit-effect {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.8) 0%, transparent 70%);
+    animation: dartHit 2s ease-out forwards;
+}
+
+.score-popup {
+    position: absolute;
+    font-family: 'Orbitron', monospace;
+    font-size: 4em;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+    animation: scorePopup 3s ease-out forwards;
+    z-index: 60;
+}
+
+/* Admin trigger */
+#admin-trigger {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2em;
+    cursor: pointer;
+    opacity: 0.1;
+    transition: opacity 0.3s ease;
+    user-select: none;
+}
+
+#admin-trigger:hover {
+    opacity: 0.5;
+}
+
+/* Animations */
+@keyframes dartHit {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+@keyframes scorePopup {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+    20% {
+        transform: scale(1.2) rotate(5deg);
+        opacity: 1;
+    }
+    80% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.8) translateY(-50px);
+        opacity: 0;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    #dartboard-overlay {
+        width: 300px;
+        height: 300px;
+    }
+    
+    #game-title {
+        font-size: 2.5em;
+    }
+    
+    .score {
+        font-size: 2.5em;
+    }
+}

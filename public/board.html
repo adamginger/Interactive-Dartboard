@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Dartboard - Projector Display</title>
+    <link rel="stylesheet" href="styles/board.css">
+</head>
+<body>
+    <div id="board-container">
+        <!-- Dartboard overlay -->
+        <div id="dartboard-overlay">
+            <div class="dart-zone" data-zone="bull" data-value="50"></div>
+            <div class="dart-zone" data-zone="25" data-value="25"></div>
+            
+            <!-- Number segments -->
+            <div class="dart-zone segment" data-zone="20" data-value="20"></div>
+            <div class="dart-zone segment" data-zone="1" data-value="1"></div>
+            <div class="dart-zone segment" data-zone="18" data-value="18"></div>
+            <div class="dart-zone segment" data-zone="4" data-value="4"></div>
+            <div class="dart-zone segment" data-zone="13" data-value="13"></div>
+            <div class="dart-zone segment" data-zone="6" data-value="6"></div>
+            <div class="dart-zone segment" data-zone="10" data-value="10"></div>
+            <div class="dart-zone segment" data-zone="15" data-value="15"></div>
+            <div class="dart-zone segment" data-zone="2" data-value="2"></div>
+            <div class="dart-zone segment" data-zone="17" data-value="17"></div>
+            <div class="dart-zone segment" data-zone="3" data-value="3"></div>
+            <div class="dart-zone segment" data-zone="19" data-value="19"></div>
+            <div class="dart-zone segment" data-zone="7" data-value="7"></div>
+            <div class="dart-zone segment" data-zone="16" data-value="16"></div>
+            <div class="dart-zone segment" data-zone="8" data-value="8"></div>
+            <div class="dart-zone segment" data-zone="11" data-value="11"></div>
+            <div class="dart-zone segment" data-zone="14" data-value="14"></div>
+            <div class="dart-zone segment" data-zone="9" data-value="9"></div>
+            <div class="dart-zone segment" data-zone="12" data-value="12"></div>
+            <div class="dart-zone segment" data-zone="5" data-value="5"></div>
+        </div>
+        
+        <!-- Score display area -->
+        <div id="score-area">
+            <div id="game-info">
+                <h1 id="game-title">Interactive Dartboard</h1>
+                <div id="game-mode">Traditional 501</div>
+            </div>
+            
+            <div id="current-players">
+                <div class="player-score">
+                    <div class="player-name">Player 1</div>
+                    <div class="score">501</div>
+                    <div class="throws-left">3</div>
+                </div>
+            </div>
+            
+            <div id="recent-throws">
+                <h3>Recent Throws</h3>
+                <div class="throw-history"></div>
+            </div>
+            
+            <div id="leaderboard">
+                <h3>Lifetime Leaders</h3>
+                <div class="leaderboard-list"></div>
+            </div>
+        </div>
+        
+        <!-- Idle animations/adverts -->
+        <div id="idle-display" class="hidden">
+            <div class="slide active">
+                <h2>Welcome to Interactive Dartboard!</h2>
+                <p>Touch the panel to start playing</p>
+            </div>
+            <div class="slide">
+                <h2>Game Modes Available</h2>
+                <ul>
+                    <li>Traditional 501</li>
+                    <li>Round the World</li>
+                    <li>Cricket</li>
+                    <li>Shanghai</li>
+                </ul>
+            </div>
+            <div class="slide">
+                <h2>Pricing</h2>
+                <p>$2 per game | $5 for 3 games</p>
+            </div>
+        </div>
+        
+        <!-- Animation overlays -->
+        <div id="dart-animation"></div>
+        <div id="score-animation"></div>
+        
+        <!-- Admin login trigger -->
+        <div id="admin-trigger" onclick="handleLogoClick()">🎯</div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="scripts/board.js"></script>
+</body>
+</html>

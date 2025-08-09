@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Dartboard - Admin Portal</title>
+    <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+    <div id="admin-container">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-form">
+                <div class="logo">🎯 Admin Portal</div>
+                <h2>Administrator Access</h2>
+                <form onsubmit="adminLogin(event)">
+                    <div class="pin-input-container">
+                        <input type="password" id="admin-pin" class="pin-input" placeholder="Enter 6-digit PIN" maxlength="6" pattern="[0-9]{6}" required>
+                        <div class="pin-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn">Access Admin Panel</button>
+                </form>
+                <div class="login-footer">
+                    <p>Authorized personnel only</p>
+                    <a href="/panel" class="back-link">← Back to Game Panel</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Dashboard -->
+        <div id="admin-screen" class="screen">
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1>🎯 Dartboard Admin</h1>
+                    <div class="system-status">
+                        <span class="status-dot online"></span>
+                        <span>System Online</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </header>
+            
+            <nav class="admin-nav">
+                <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+                <button class="nav-btn" onclick="showSection('projection')">Projection Mapping</button>
+                <button class="nav-btn" onclick="showSection('camera')">Camera Settings</button>
+                <button class="nav-btn" onclick="showSection('games')">Game Management</button>
+                <button class="nav-btn" onclick="showSection('stats')">Statistics</button>
+                <button class="nav-btn" onclick="showSection('settings')">System Settings</button>
+            </nav>
+            
+            <main class="admin-content">
+                <!-- Overview Section -->
+                <section id="overview-section" class="admin-section active">
+                    <h2>System Overview</h2>
+                    
+                    <div class="overview-cards">
+                        <div class="info-card">
+                            <h3>Current Status</h3>
+                            <div class="card-content">
+                                <div class="status-item">
+                                    <span>Active Game:</span>
+                                    <span id="current-game-status">None</span>
+                                </div>
+                                <div class="status-item">
+                                    <span>Players Online:</span>
+                                    <span id="players-count">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span>Games Today:</span>
+                                    <span id="games-today">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3>Hardware Status</h3>
+                            <div class="card-content">
+                                <div class="status-item">
+                                    <span>Camera:</span>
+                                    <span class="status-indicator" id="camera-status">Ready</span>
+                                </div>
+                                <div class="status-item">
+                                    <span>Projector:</span>
+                                    <span class="status-indicator" id="projector-status">Connected</span>
+                                </div>
+                                <div class="status-item">
+                                    <span>Touch Panel:</span>
+                                    <span class="status-indicator" id="panel-status">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3>Quick Actions</h3>
+                            <div class="card-content">
+                                <button class="quick-action-btn" onclick="resetSystem()">Reset System</button>
+                                <button class="quick-action-btn" onclick="testProjector()">Test Projector</button>
+                                <button class="quick-action-btn" onclick="testCamera()">Test Camera</button>
+                                <button class="quick-action-btn danger" onclick="emergencyStop()">Emergency Stop</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="activity-list">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Projection Mapping Section -->
+                <section id="projection-section" class="admin-section">
+                    <h2>Projection Mapping Configuration</h2>
+                    
+                    <div class="projection-controls">
+                        <div class="mapping-preview">
+                            <div id="projection-preview" class="preview-area">
+                                <div class="dartboard-preview" id="dartboard-preview"></div>
+                                <div class="score-area-preview" id="score-area-preview"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mapping-settings">
+                            <h3>Dartboard Position</h3>
+                            <div class="setting-group">
+                                <label>X Position: <span id="dartboard-x-value">0</span>px</label>
+                                <input type="range" id="dartboard-x" min="0" max="1920" value="0" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label>Y Position: <span id="dartboard-y-value">0</span>px</label>
+                                <input type="range" id="dartboard-y" min="0" max="1080" value="0" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label>Width: <span id="dartboard-width-value">400</span>px</label>
+                                <input type="range" id="dartboard-width" min="200" max="800" value="400" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label>Height: <span id="dartboard-height-value">400</span>px</label>
+                                <input type="range" id="dartboard-height" min="200" max="800" value="400" class="slider">
+                            </div>
+                            
+                            <h3>Score Area Position</h3>
+                            <div class="setting-group">
+                                <label>X Position: <span id="score-x-value">450</span>px</label>
+                                <input type="range" id="score-x" min="0" max="1920" value="450" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label>Y Position: <span id="score-y-value">0</span>px</label>
+                                <input type="range" id="score-y" min="0" max="1080" value="0" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label>Width: <span id="score-width-value">350</span>px</label>
+                                <input type="range" id="score-width" min="200" max="600" value="350" class="slider">
+                            </div>
+                            
+                            <div class="mapping-actions">
+                                <button class="save-btn" onclick="saveProjectionMapping()">Save Mapping</button>
+                                <button class="reset-btn" onclick="resetProjectionMapping()">Reset to Default</button>
+                                <button class="test-btn" onclick="testProjectionMapping()">Test Mapping</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Camera Settings Section -->
+                <section id="camera-section" class="admin-section">
+                    <h2>Camera Configuration</h2>
+                    
+                    <div class="camera-controls">
+                        <div class="camera-preview">
+                            <div id="camera-feed" class="camera-display">
+                                <div class="camera-placeholder">
+                                    <p>Camera feed will appear here</p>
+                                    <button onclick="startCameraPreview()">Start Preview</button>
+                                </div>
+                            </div>
+                            <div class="detection-zones" id="detection-zones">
+                                <!-- Zone overlays will be added by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="camera-settings">
+                            <h3>Camera Adjustments</h3>
+                            <div class="setting-group">
+                                <label>Brightness: <span id="brightness-value">0</span></label>
+                                <input type="range" id="brightness" min="-100" max="100" value="0" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label>Contrast: <span id="contrast-value">0</span></label>
+                                <input type="range" id="contrast" min="-100" max="100" value="0" class="slider">
+                            </div>
+                            <div class="setting-group">
+                                <label>Zoom: <span id="zoom-value">1.0</span>x</label>
+                                <input type="range" id="zoom" min="0.5" max="3.0" step="0.1" value="1.0" class="slider">
+                            </div>
+                            
+                            <h3>Detection Zones</h3>
+                            <div class="zone-manager">
+                                <button onclick="addDetectionZone()">Add Zone</button>
+                                <button onclick="clearAllZones()">Clear All Zones</button>
+                                <div class="zone-list" id="zone-list">
+                                    <!-- Zone list items -->
+                                </div>
+                            </div>
+                            
+                            <div class="camera-actions">
+                                <button class="save-btn" onclick="saveCameraSettings()">Save Settings</button>
+                                <button class="test-btn" onclick="testCameraDetection()">Test Detection</button>
+                                <button class="calibrate-btn" onclick="calibrateCamera()">Auto Calibrate</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Game Management Section -->
+                <section id="games-section" class="admin-section">
+                    <h2>Game Management</h2>
+                    
+                    <div class="game-controls">
+                        <div class="active-game-control">
+                            <h3>Current Game Control</h3>
+                            <div id="current-game-info">
+                                <p>No active game</p>
+                            </div>
+                            <div class="game-actions">
+                                <button onclick="pauseGame()">Pause Game</button>
+                                <button onclick="resumeGame()">Resume Game</button>
+                                <button onclick="endGame()" class="danger">End Game</button>
+                            </div>
+                        </div>
+                        
+                        <div class="game-modes-config">
+                            <h3>Game Mode Configuration</h3>
+                            <div class="mode-settings">
+                                <label>
+                                    <input type="checkbox" checked> Traditional 501
+                                </label>
+                                <label>
+                                    <input type="checkbox" checked> Cricket
+                                </label>
+                                <label>
+                                    <input type="checkbox" checked> Round the World
+                                </label>
+                                <label>
+                                    <input type="checkbox" checked> Shanghai
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="pricing-config">
+                            <h3>Pricing Configuration</h3>
+                            <div class="price-settings">
+                                <div class="setting-group">
+                                    <label>Single Game Price:</label>
+                                    <input type="number" step="0.25" value="2.00" min="0" id="single-price">
+                                </div>
+                                <div class="setting-group">
+                                    <label>3-Game Package:</label>
+                                    <input type="number" step="0.25" value="5.00" min="0" id="package-price">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Statistics Section -->
+                <section id="stats-section" class="admin-section">
+                    <h2>Statistics & Analytics</h2>
+                    
+                    <div class="stats-overview">
+                        <div class="stat-card">
+                            <h3>Today</h3>
+                            <div class="stat-value" id="stats-today-games">0</div>
+                            <div class="stat-label">Games Played</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>This Week</h3>
+                            <div class="stat-value" id="stats-week-games">0</div>
+                            <div class="stat-label">Games Played</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Revenue</h3>
+                            <div class="stat-value" id="stats-revenue">$0</div>
+                            <div class="stat-label">Today</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Avg Score</h3>
+                            <div class="stat-value" id="stats-avg-score">0</div>
+                            <div class="stat-label">All Players</div>
+                        </div>
+                    </div>
+                    
+                    <div class="leaderboard-admin">
+                        <h3>Lifetime Leaderboard</h3>
+                        <div class="leaderboard-table" id="admin-leaderboard">
+                            <!-- Leaderboard data will be populated -->
+                        </div>
+                        <div class="leaderboard-actions">
+                            <button onclick="exportLeaderboard()">Export Data</button>
+                            <button onclick="resetLeaderboard()" class="danger">Reset Leaderboard</button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- System Settings Section -->
+                <section id="settings-section" class="admin-section">
+                    <h2>System Settings</h2>
+                    
+                    <div class="settings-groups">
+                        <div class="settings-group">
+                            <h3>Authentication</h3>
+                            <div class="setting-item">
+                                <label>Admin PIN:</label>
+                                <div class="pin-change">
+                                    <input type="password" id="new-pin" placeholder="New 6-digit PIN" maxlength="6">
+                                    <button onclick="changeAdminPin()">Change PIN</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3>Display Settings</h3>
+                            <div class="setting-item">
+                                <label>Idle Timeout (minutes):</label>
+                                <input type="number" value="5" min="1" max="60" id="idle-timeout">
+                            </div>
+                            <div class="setting-item">
+                                <label>Animation Speed:</label>
+                                <select id="animation-speed">
+                                    <option value="slow">Slow</option>
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="fast">Fast</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3>System Maintenance</h3>
+                            <div class="maintenance-actions">
+                                <button onclick="backupData()">Backup Data</button>
+                                <button onclick="restoreData()">Restore Data</button>
+                                <button onclick="clearCache()">Clear Cache</button>
+                                <button onclick="updateSystem()" class="danger">Update System</button>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3>Network Configuration</h3>
+                            <div class="setting-item">
+                                <label>Server Port:</label>
+                                <input type="number" value="8080" id="server-port">
+                            </div>
+                            <div class="setting-item">
+                                <label>Remote Access:</label>
+                                <input type="checkbox" id="remote-access" checked>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-actions">
+                        <button class="save-btn" onclick="saveSystemSettings()">Save All Settings</button>
+                        <button class="reset-btn" onclick="resetToDefaults()">Reset to Defaults</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="scripts/admin.js"></script>
+</body>
+</html>

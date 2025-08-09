@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Dartboard - Touch Panel</title>
+    <link rel="stylesheet" href="styles/panel.css">
+</head>
+<body>
+    <div id="panel-container">
+        <!-- Header -->
+        <header id="panel-header">
+            <div class="logo">🎯 Interactive Dartboard</div>
+            <div class="status-indicator" id="status">Ready</div>
+        </header>
+        
+        <!-- Main content area -->
+        <main id="panel-main">
+            <!-- Start screen -->
+            <div id="start-screen" class="screen active">
+                <div class="welcome-message">
+                    <h1>Welcome to Interactive Dartboard!</h1>
+                    <p>Touch to start your game</p>
+                </div>
+                
+                <div class="pricing-info">
+                    <div class="price-card">
+                        <h3>Single Game</h3>
+                        <div class="price">$2</div>
+                    </div>
+                    <div class="price-card featured">
+                        <h3>3 Games</h3>
+                        <div class="price">$5</div>
+                        <span class="deal">Best Deal!</span>
+                    </div>
+                </div>
+                
+                <button class="start-btn" onclick="showGameSetup()">Start Game</button>
+            </div>
+            
+            <!-- Game setup screen -->
+            <div id="setup-screen" class="screen">
+                <h2>Game Setup</h2>
+                
+                <div class="setup-section">
+                    <h3>Game Mode</h3>
+                    <div class="game-modes">
+                        <button class="mode-btn active" data-mode="traditional">Traditional 501</button>
+                        <button class="mode-btn" data-mode="cricket">Cricket</button>
+                        <button class="mode-btn" data-mode="round-world">Round the World</button>
+                        <button class="mode-btn" data-mode="shanghai">Shanghai</button>
+                    </div>
+                </div>
+                
+                <div class="setup-section">
+                    <h3>Players</h3>
+                    <div class="player-setup">
+                        <div class="player-inputs">
+                            <input type="text" class="player-input" placeholder="Player 1 Name" maxlength="15">
+                            <input type="text" class="player-input" placeholder="Player 2 Name" maxlength="15">
+                        </div>
+                        <button class="add-player-btn" onclick="addPlayer()">+ Add Player</button>
+                        <div class="player-count">2 Players</div>
+                    </div>
+                </div>
+                
+                <div class="setup-actions">
+                    <button class="back-btn" onclick="showStartScreen()">Back</button>
+                    <button class="play-btn" onclick="startGame()">Start Playing</button>
+                </div>
+            </div>
+            
+            <!-- Active game screen -->
+            <div id="game-screen" class="screen">
+                <div class="game-header">
+                    <h2 id="current-game-mode">Traditional 501</h2>
+                    <button class="end-game-btn" onclick="endGame()">End Game</button>
+                </div>
+                
+                <div class="current-player-info">
+                    <h3>Current Player</h3>
+                    <div class="player-display">
+                        <div class="player-name" id="current-player-name">Player 1</div>
+                        <div class="player-score" id="current-player-score">501</div>
+                        <div class="throws-remaining">Throws: <span id="throws-left">3</span></div>
+                    </div>
+                </div>
+                
+                <div class="score-input-section">
+                    <h3>Manual Score Entry</h3>
+                    <div class="quick-scores">
+                        <button class="score-btn" onclick="quickScore(180)">180</button>
+                        <button class="score-btn" onclick="quickScore(100)">100</button>
+                        <button class="score-btn" onclick="quickScore(60)">60</button>
+                        <button class="score-btn" onclick="quickScore(26)">26</button>
+                        <button class="score-btn" onclick="quickScore(0)">Miss</button>
+                    </div>
+                    <div class="custom-score">
+                        <input type="number" id="custom-score-input" min="0" max="180" placeholder="Custom score">
+                        <button onclick="submitCustomScore()">Submit</button>
+                    </div>
+                </div>
+                
+                <div class="game-stats">
+                    <h3>Game Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Throws</span>
+                            <span class="stat-value" id="total-throws">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Average</span>
+                            <span class="stat-value" id="average-score">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Best Throw</span>
+                            <span class="stat-value" id="best-throw">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game over screen -->
+            <div id="game-over-screen" class="screen">
+                <h2>🎉 Game Over! 🎉</h2>
+                
+                <div class="winner-announcement">
+                    <h3>Winner: <span id="winner-name">Player 1</span></h3>
+                    <div class="winner-score">Final Score: <span id="winner-score">0</span></div>
+                </div>
+                
+                <div class="final-stats">
+                    <h3>Game Statistics</h3>
+                    <div id="final-stats-list"></div>
+                </div>
+                
+                <div class="game-over-actions">
+                    <button class="play-again-btn" onclick="showGameSetup()">Play Again</button>
+                    <button class="new-game-btn" onclick="showStartScreen()">New Game</button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer id="panel-footer">
+            <div class="system-info">
+                <span id="connection-status">Connected</span>
+                <span id="camera-status">Camera Ready</span>
+            </div>
+        </footer>
+        
+        <!-- Payment modal -->
+        <div id="payment-modal" class="modal">
+            <div class="modal-content">
+                <h3>Payment Required</h3>
+                <p>Please insert coins or tap your card to continue</p>
+                <div class="payment-options">
+                    <button onclick="simulatePayment()">Simulate Payment</button>
+                    <button onclick="closePaymentModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="scripts/panel.js"></script>
+</body>
+</html>

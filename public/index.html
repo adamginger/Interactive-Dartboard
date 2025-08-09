@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Dartboard System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 4em;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        p {
+            font-size: 1.5em;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        .navigation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+        
+        .nav-card {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            border: 2px solid #333;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-card:hover {
+            border-color: #ffd700;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+        }
+        
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .nav-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        
+        .nav-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .nav-description {
+            font-size: 1em;
+            color: #ccc;
+            line-height: 1.5;
+        }
+        
+        .system-info {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .system-info h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            text-align: left;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+        
+        .info-label {
+            color: #ccc;
+        }
+        
+        .info-value {
+            color: #ffd700;
+            font-weight: 600;
+        }
+        
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5em;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .navigation {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .nav-card {
+                padding: 30px 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">🎯</div>
+    <h1>Interactive Dartboard System</h1>
+    <p>Welcome to the modern sports bar dart experience. Choose your interface below to get started.</p>
+    
+    <div class="navigation">
+        <a href="/board" class="nav-card">
+            <div class="nav-icon">📺</div>
+            <div class="nav-title">Projector Display</div>
+            <div class="nav-description">Main display for dartboard projection and game visualization</div>
+        </a>
+        
+        <a href="/panel" class="nav-card">
+            <div class="nav-icon">📱</div>
+            <div class="nav-title">Touch Panel</div>
+            <div class="nav-description">Player interface for game setup and interaction</div>
+        </a>
+        
+        <a href="/admin" class="nav-card">
+            <div class="nav-icon">⚙️</div>
+            <div class="nav-title">Admin Portal</div>
+            <div class="nav-description">System configuration and management (PIN required)</div>
+        </a>
+    </div>
+    
+    <div class="system-info">
+        <h2>System Information</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">System Status:</span>
+                <span class="info-value" id="system-status">Online</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Camera:</span>
+                <span class="info-value" id="camera-status">Ready</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Projector:</span>
+                <span class="info-value" id="projector-status">Connected</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Active Games:</span>
+                <span class="info-value" id="active-games">0</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Interactive Dartboard System v1.0 - Sports Bar Edition
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        // Update system status in real-time
+        socket.on('system-status', (status) => {
+            document.getElementById('system-status').textContent = status.online ? 'Online' : 'Offline';
+            document.getElementById('camera-status').textContent = status.camera || 'Unknown';
+            document.getElementById('projector-status').textContent = status.projector || 'Unknown';
+            document.getElementById('active-games').textContent = status.activeGames || 0;
+        });
+        
+        socket.on('connect', () => {
+            document.getElementById('system-status').textContent = 'Online';
+        });
+        
+        socket.on('disconnect', () => {
+            document.getElementById('system-status').textContent = 'Offline';
+        });
+        
+        // Auto-redirect based on screen size (for kiosk mode)
+        function autoRedirect() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            // If running in kiosk mode with specific resolutions
+            const params = new URLSearchParams(window.location.search);
+            const autoMode = params.get('auto');
+            
+            if (autoMode === 'board') {
+                window.location.href = '/board';
+            } else if (autoMode === 'panel') {
+                window.location.href = '/panel';
+            }
+        }
+        
+        // Check for auto-redirect on load
+        window.addEventListener('load', autoRedirect);
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey) {
+                switch (e.key) {
+                    case '1':
+                        window.location.href = '/board';
+                        break;
+                    case '2':
+                        window.location.href = '/panel';
+                        break;
+                    case '3':
+                        window.location.href = '/admin';
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
